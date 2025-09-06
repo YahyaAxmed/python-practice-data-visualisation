@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Flask & Plotly</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>{{ title }}</h1>
+
+    <section id='forms'>
+        <!-- Line Chart Form -->
+        <form action='/line-chart' method='post'>
+            <label>Months (comma-separated):</label>
+            <input type='text' name='months' placeholder='January, February, March, April'><br>
+            <label>Sales (comma-separated):</label>
+            <input type='text' name='sales' placeholder='120, 150, 170, 200'><br>
+            <button type='submit'>Generate Line Chart</button>
+        </form>
+        
+        <!-- Dot Plot Form -->
+        <form action='/dot-plot' method='post'>
+            <label>Students (comma-separated):</label>
+            <input type='text' name='students' placeholder='Alice, Bob, Charlie, Diana'><br>
+            <label>Scores (comma-separated):</label>
+            <input type='text' name='scores' placeholder='85, 92, 78, 88'><br>
+            <button type='submit'>Generate Dot Plot</button>
+        </form>
+    </section>
+
+    <hr>
+
+    <section id='plots'>
+        {% if plotly_chart %}
+        <div>
+            {{ plotly_chart | safe }}
+        </div>
+        {% endif %}
+    </section>
+</body>
+</html>
